@@ -6,15 +6,6 @@ import { useEffect } from 'react';
  */
 export const usePerformanceOptimizations = () => {
   useEffect(() => {
-    // Registrar Service Worker para caché offline
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker
-        .register('/sw.js')
-        .catch(() => {
-          // Service worker no disponible, ignorar
-        });
-    }
-
     // Detectar conexión lenta y ajustar animaciones
     if ('connection' in navigator) {
       const connection = (navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection;
@@ -43,43 +34,5 @@ export const usePerformanceOptimizations = () => {
         };
       }
     }
-
-    // Optimizar scroll performance
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          // Scroll optimizado con RAF
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-};
-
-/**
- * Hook para lazy load componentes pesados
- */
-export const useLazyComponent = (componentLoader: () => Promise<any>, options = {}) => {
-  useEffect(() => {
-    // Cargar componente cuando el navegador esté inactivo
-    if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(() => {
-        componentLoader().catch(() => {
-          // Ignorar errores de carga
-        });
-      });
-    } else {
-      // Fallback para navegadores que no soportan requestIdleCallback
-      setTimeout(() => {
-        componentLoader().catch(() => {
-          // Ignorar errores de carga
-        });
-      }, 2000);
-    }
-  }, [componentLoader]);
 };

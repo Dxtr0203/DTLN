@@ -19,7 +19,7 @@ createInertiaApp({
             import.meta.glob('./pages/**/*.tsx'),
         );
 
-        page.then((module) => {
+        page.then((module: any) => {
             module.default.layout = (page: React.ReactNode) => <Layout>{page}</Layout>;
         });
 

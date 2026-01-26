@@ -2,9 +2,9 @@ import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import { AnimatedTitle, AnimatedButton, AnimatedCard } from '../components/AnimatedElements';
 import { useTheme } from '../contexts/ThemeContext';
+import { containerVariants, itemVariants } from '../lib/animation-variants';
 
 export default function Welcome() {
-  console.log('Welcome component loaded - NEW VERSION 2026-01-26');
   const { isDarkMode } = useTheme();
 
   const testimonios = [
@@ -60,23 +60,6 @@ export default function Welcome() {
       description: 'Soluciones de telecomunicaciones con la mejor relación calidad-precio.',
     },
   ];
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
 
   return (
     <main className="text-white overflow-hidden">
