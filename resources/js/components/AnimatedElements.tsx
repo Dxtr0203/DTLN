@@ -6,7 +6,7 @@ interface AnimatedCardProps {
   delay?: number;
 }
 
-export function AnimatedCard({ children, delay = 0 }: AnimatedCardProps) {
+const AnimatedCardComponent = ({ children, delay = 0 }: AnimatedCardProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -17,9 +17,16 @@ export function AnimatedCard({ children, delay = 0 }: AnimatedCardProps) {
       {children}
     </motion.div>
   );
+};
+
+export const AnimatedCard = React.memo(AnimatedCardComponent);
+
+interface AnimatedTitleProps {
+  children: React.ReactNode;
+  className?: string;
 }
 
-export function AnimatedTitle({ children, className }: { children: React.ReactNode; className?: string }) {
+const AnimatedTitleComponent = ({ children, className }: AnimatedTitleProps) => {
   return (
     <motion.h1
       className={className}
@@ -31,9 +38,17 @@ export function AnimatedTitle({ children, className }: { children: React.ReactNo
       {children}
     </motion.h1>
   );
+};
+
+export const AnimatedTitle = React.memo(AnimatedTitleComponent);
+
+interface AnimatedButtonProps {
+  children: React.ReactNode;
+  className?: string;
+  onClick?: () => void;
 }
 
-export function AnimatedButton({ children, className, onClick }: { children: React.ReactNode; className?: string; onClick?: () => void }) {
+const AnimatedButtonComponent = ({ children, className, onClick }: AnimatedButtonProps) => {
   return (
     <motion.button
       className={className}
@@ -45,4 +60,6 @@ export function AnimatedButton({ children, className, onClick }: { children: Rea
       {children}
     </motion.button>
   );
-}
+};
+
+export const AnimatedButton = React.memo(AnimatedButtonComponent);

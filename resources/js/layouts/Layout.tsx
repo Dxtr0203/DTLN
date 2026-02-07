@@ -2,12 +2,14 @@ import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import { useState, useEffect, useMemo } from 'react';
 import { useTheme } from '../contexts/ThemeContext';
+import { useActiveUrl } from '../hooks/use-active-url';
 import { NetworkBackground } from '../components/NetworkBackground';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isThemeToggleLocked, setIsThemeToggleLocked] = useState(false);
   const { isDarkMode, setIsDarkMode } = useTheme();
+  const { urlIsActive } = useActiveUrl();
 
   // Optimización: Memoizar colores para evitar re-renders innecesarios
   const themeColors = useMemo(() => ({
@@ -25,32 +27,50 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     }
   }), []);
 
-  // Precargar imágenes de manera eficiente
+  // Optimización: Lazy load de imágenes - Solo preload la primera
   useEffect(() => {
-    const imagesToPreload = [
-      '/images/banners/fondo.webp',
+    const mainImage = document.createElement('link');
+    mainImage.rel = 'preload';
+    mainImage.as = 'image';
+    mainImage.href = '/images/banners/fondo.webp';
+    document.head.appendChild(mainImage);
+
+    // Las demás imágenes se cargan bajo demanda
+    const imagesToLazyLoad = [
       '/images/banners/fondo1.webp',
       '/images/banners/fondo2.webp',
       '/images/banners/fondo3.webp',
       '/images/logos/logo.png',
     ];
 
-    imagesToPreload.forEach((src) => {
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'image';
-      link.href = src;
-      document.head.appendChild(link);
-    });
+    // Precargar cuando el usuario interactúa
+    const handleUserInteraction = () => {
+      imagesToLazyLoad.forEach((src) => {
+        const link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.as = 'image';
+        link.href = src;
+        document.head.appendChild(link);
+      });
+      document.removeEventListener('mousemove', handleUserInteraction);
+      document.removeEventListener('touchstart', handleUserInteraction);
+    };
+
+    document.addEventListener('mousemove', handleUserInteraction, { once: true });
+    document.addEventListener('touchstart', handleUserInteraction, { once: true });
+
+    return () => {
+      document.removeEventListener('mousemove', handleUserInteraction);
+      document.removeEventListener('touchstart', handleUserInteraction);
+    };
   }, []);
 
   const navItems = [
     { name: 'Inicio', href: '/' },
     { name: 'Servicios', href: '/servicios' },
     { name: 'Productos', href: '/productos' },
-    { name: 'Infraestructura', href: '/infraestructura' },
+    { name: 'DATALAN', href: '/datalan' },
     { name: 'Blog', href: '/blog' },
-    { name: 'Acerca de', href: '/acercaDe' },
   ];
 
   // Función para cambiar de tema con bloqueo de 5 segundos
@@ -182,38 +202,63 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
             {/* NAVEGACIÓN PRINCIPAL - DESKTOP */}
             <nav className="hidden md:flex items-center gap-1 lg:gap-2">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="relative group px-3 lg:px-4 py-2 text-sm font-medium text-gray-200 transition-colors duration-300"
-                >
-                  {/* Fondo hover */}
-                  <span className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-500/20 to-cyan-500/0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              {navItems.map((item) => {
+                const isActive = urlIsActive(item.href);
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className={`relative group px-3 lg:px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                      isActive ? 'text-cyan-300' : 'text-gray-200'
+                    }`}
+                  >
+                    {/* Fondo hover/active */}
+                    <span className={`absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-500/20 to-cyan-500/0 rounded-lg transition-opacity duration-300 ${
+                      isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                    }`} />
 
-                  {/* Texto con animación */}
-                  <span className="relative z-10 group-hover:text-cyan-300 transition-colors duration-300">
-                    {item.name}
-                  </span>
+                    {/* Texto con animación */}
+                    <span className={`relative z-10 transition-colors duration-300 ${
+                      isActive ? 'text-cyan-300' : 'group-hover:text-cyan-300'
+                    }`}>
+                      {item.name}
+                    </span>
 
-                  {/* Línea inferior animada */}
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-indigo-500 group-hover:w-full transition-all duration-300" />
-                </Link>
-              ))}
+                    {/* Línea inferior animada */}
+                    <span className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-gradient-to-r from-cyan-400 to-indigo-500 transition-all duration-300 ${
+                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    }`} />
+                  </Link>
+                );
+              })}
             </nav>
 
-            {/* BOTÓN CTA - DESKTOP */}
+            {/* BOTONES CTA - DESKTOP */}
             <motion.div
-              className="hidden lg:block"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              className="hidden lg:flex items-center gap-3"
             >
-              <Link
-                href="/contacto"
-                className="px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-indigo-600 rounded-lg font-semibold text-white shadow-lg shadow-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/70 transition-all duration-300 hover:from-cyan-400 hover:to-indigo-500"
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                Contacto
-              </Link>
+                <Link
+                  href="/login-cliente"
+                  className="block px-6 py-2.5 rounded-lg font-semibold text-white border-2 border-cyan-400 hover:bg-cyan-500/20 hover:border-cyan-300 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/40"
+                >
+                  Iniciar Sesión
+                </Link>
+              </motion.div>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Link
+                  href="/contacto"
+                  className="block px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-indigo-600 rounded-lg font-semibold text-white shadow-lg shadow-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/70 transition-all duration-300 hover:from-cyan-400 hover:to-indigo-500"
+                >
+                  Contacto
+                </Link>
+              </motion.div>
             </motion.div>
 
             {/* BOTÓN TOGGLE LIGHT/DARK MODE - MÓVIL */}
@@ -273,18 +318,30 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             className="md:hidden overflow-hidden"
           >
             <div className="px-2 py-4 space-y-2 border-t border-cyan-500/20">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="block px-4 py-3 rounded-lg text-gray-200 hover:bg-cyan-500/20 hover:text-cyan-300 transition-all duration-300 font-medium"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <Link
-                href="/contacto"
+              {navItems.map((item) => {
+                const isActive = urlIsActive(item.href);
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className={`block px-4 py-3 rounded-lg transition-all duration-300 font-medium ${
+                      isActive
+                        ? 'bg-cyan-500/30 text-cyan-300 border-l-2 border-cyan-400'
+                        : 'text-gray-200 hover:bg-cyan-500/20 hover:text-cyan-300'
+                    }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
+              <Link                href="/login-cliente"
+                className="block px-4 py-3 rounded-lg border-2 border-cyan-400 text-cyan-300 font-semibold hover:bg-cyan-500/20 transition-all duration-300 text-center"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Iniciar Sesión
+              </Link>
+              <Link                href="/contacto"
                 className="block px-4 py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold hover:from-cyan-400 hover:to-indigo-500 transition-all duration-300"
                 onClick={() => setMobileMenuOpen(false)}
               >

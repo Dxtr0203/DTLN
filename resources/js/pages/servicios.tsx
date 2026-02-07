@@ -7,74 +7,79 @@ export default function Servicios() {
   const { isDarkMode } = useTheme();
   const servicios = [
     {
-      title: 'Transmisión de Datos',
-      description: 'Enlaces dedicados por Fibra Óptica tipo Punto a Punto / Punto Multipunto',
+      title: 'Fibra Óptica PP/PM',
+      description: 'Alquiler de servicios de Fibra Óptica con velocidades escalables y equipamiento flexible para tus necesidades',
       icon: '📡',
       features: [
-        'Conectividad punto a punto',
-        'Conectividad punto multipunto',
+        'Velocidades: 100Mbps, 1Gbps, 10Gbps',
+        'Punto a Punto / Punto Multipunto',
+        'Con o sin equipos incluidos',
         'Ancho de banda garantizado',
-        'Disponibilidad 24/7',
       ],
       comingSoon: false,
     },
     {
-      title: 'Internet por Fibra Óptica',
-      description: 'Ofrecemos un servicio de internet por Fibra Óptica con los mejores precios y la más amplia cobertura',
+      title: 'Servicio de Internet',
+      description: 'Planes de internet de personalizados con cobertura amplia y conectividad confiable para tu negocio',
       icon: '⚡',
       features: [
-        'Velocidades de 10Mbps a 10Gbps',
-        'Latencia ultra baja',
-        'SLA 99.9%',
-        'Soporte 24/7',
+        'Planes de 5Mbps a 40Mbps',
+        'Relacion de Transmision de Datos',
+        'Disponibilidad Segun Factibilidad',
+        'Soporte especializado',
       ],
       comingSoon: false,
     },
     {
-      title: 'Redes y Telecomunicaciones',
-      description: 'Consultoría en Redes y Telecomunicaciones, ofrecemos un servicio de análisis, estudio y solución',
-      icon: '🌐',
+      title: 'Equipos de Telecomunicaciones',
+      description: 'Alquiler y venta de equipos de red profesionales para tus infraestructuras de comunicación',
+      icon: '🔌',
       features: [
-        'Análisis de necesidades',
-        'Diseño de arquitecturas',
-        'Implementación profesional',
-        'Capacitación del personal',
+        'Media Converter 10/100/1000 Mbps',
+        'Switches de red',
+        'Routers y ONTs',
+        'Camaras',
+    
       ],
       comingSoon: false,
     },
     {
-      title: 'Soporte Técnico',
-      description: 'Contamos con profesionales calificados para mantener y dar soporte a sus servicios 24/7/365',
+      title: 'Soporte Técnico Especializado',
+      description: 'Servicios técnicos especializados realizados por profesionales certificados en telecomunicaciones',
       icon: '🔧',
       features: [
-        'Soporte 24/7/365',
-        'Respuesta inmediata',
-        'Mantenimiento preventivo',
-        'Monitoreo continuo',
+        'Fusión de Fibra Óptica',
+        'Mantenimiento preventivo y correctivo',
+        'Inspecciones especializadas',
+        'Certificación OTDR',
+        'Cableado Estructurado',
+        'Planificación y diseño',
+      ],
+      comingSoon: false,
+    },
+    {
+      title: 'Desarrollo de Software',
+      description: 'Soluciones de software personalizadas con arquitecturas modernas y metodologías ágiles de desarrollo',
+      icon: '💻',
+      features: [
+        'Desarrollo personalizado',
+        'Arquitectura escalable',
+        'Metodologías estándares',
+        'Control de calidad integral',
+        'Soporte post-lanzamiento',
+        'Integración de sistemas',
       ],
       comingSoon: false,
     },
     {
       title: 'Almacenamiento en la Nube',
-      description: 'Servicio de almacenamiento en la nube para todos tus archivos, accede a ellos donde quieras y cuando quieras',
+      description: 'Servicio de almacenamiento en la nube seguro para todos tus archivos, accesible desde cualquier lugar',
       icon: '☁️',
       features: [
         'Almacenamiento seguro',
         'Acceso desde cualquier lugar',
         'Escalable bajo demanda',
         'Respaldo automático',
-      ],
-      comingSoon: true,
-    },
-    {
-      title: 'Desarrollo de Software a Medida',
-      description: 'Diseño de arquitecturas, desarrollo de soluciones en base a metodologías estándares para una mejor calidad',
-      icon: '💻',
-      features: [
-        'Arquitectura personalizada',
-        'Metodologías estándares',
-        'Control de calidad',
-        'Mantenimiento post-lanzamiento',
       ],
       comingSoon: true,
     },
@@ -282,10 +287,10 @@ export default function Servicios() {
               <div className="text-5xl mb-4">📞</div>
               <h3 className={`text-2xl font-bold mb-3 transition-colors duration-2000 ${
                 isDarkMode ? 'text-cyan-400' : 'text-blue-600'
-              }`}>Soporte 24/7</h3>
+              }`}>Soporte Personalizado</h3>
               <p className={`transition-colors duration-2000 ${
                 isDarkMode ? 'text-slate-300' : 'text-slate-600'
-              }`}>Equipo técnico disponible 24 horas, 7 días, 365 días al año</p>
+              }`}>Equipo Técnico Disponible a Solicitud del Cliente</p>
             </motion.div>
           </motion.div>
         </div>

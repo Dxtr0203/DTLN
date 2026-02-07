@@ -45,6 +45,8 @@ export default defineConfig({
         // Aumentar límite de chunk para menos requests
         chunkSizeWarningLimit: 1000,
         reportCompressedSize: false,
+        cssCodeSplit: true,
+        sourcemap: false, // Desactivar sourcemaps en producción
     },
     server: {
         // Optimizaciones para desarrollo
@@ -55,10 +57,12 @@ export default defineConfig({
             port: 5173,
         },
     },
-    optimization: {
+    resolve: {
+        extensions: ['.ts', '.tsx', '.js', '.jsx'],
+    },
+    optimizeDeps: {
         // Optimizar dependencias
-        deps: {
-            include: ['react', 'react-dom', 'framer-motion'],
-        },
+        include: ['react', 'react-dom', 'framer-motion', '@inertiajs/react'],
+        exclude: ['lucide-react'],
     },
 });

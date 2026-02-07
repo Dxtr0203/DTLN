@@ -7,6 +7,12 @@ Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 
+Route::get('/login-cliente', function () {
+    return Inertia::render('login-cliente', [
+        'canResetPassword' => Route::has('password.request'),
+    ]);
+})->name('login-cliente');
+
 Route::get('/servicios', function () {
     return Inertia::render('servicios');
 })->name('servicios');
@@ -19,13 +25,9 @@ Route::get('/blog', function () {
     return Inertia::render('blog');
 })->name('blog');
 
-Route::get('/acercaDe', function () {
-    return Inertia::render('acercaDe');
-})->name('acercaDe');
-
-Route::get('/infraestructura', function () {
-    return Inertia::render('infraestructura');
-})->name('infraestructura');
+Route::get('/datalan', function () {
+    return Inertia::render('datalan');
+})->name('datalan');
 
 Route::get('/contacto', function () {
     return Inertia::render('contacto');

@@ -201,7 +201,7 @@ export default function Productos() {
             whileInView={{ opacity: 1 }}
             transition={{ staggerChildren: 0.1 }}
           >
-            {['Cisco', 'Huawei', 'Nokia', 'Juniper'].map((marca, index) => (
+            {['Cisco', 'Tp-Link', 'WiteK', 'Planet'].map((marca, index) => (
               <motion.div
                 key={index}
                 className={`rounded-lg p-6 transition-all duration-2000 ${

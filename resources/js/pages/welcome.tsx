@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
+import { useMemo } from 'react';
 import { AnimatedTitle, AnimatedButton, AnimatedCard } from '../components/AnimatedElements';
 import { useTheme } from '../contexts/ThemeContext';
 import { containerVariants, itemVariants } from '../lib/animation-variants';
@@ -7,7 +8,8 @@ import { containerVariants, itemVariants } from '../lib/animation-variants';
 export default function Welcome() {
   const { isDarkMode } = useTheme();
 
-  const testimonios = [
+  // OPTIMIZACIÓN: Memoizar datos estáticos para evitar recrearlos en cada render
+  const testimonios = useMemo(() => [
     {
       nombre: 'Empresa XYZ',
       rol: 'Gerente de TI',
@@ -26,13 +28,13 @@ export default function Welcome() {
       comentario: 'Soporte técnico impecable y disponibilidad de red garantizada. Muy recomendado.',
       icon: '⭐⭐⭐⭐⭐',
     },
-  ];
+  ], []);
 
-  const ventajas = [
+  const ventajas = useMemo(() => [
     {
       icon: '🚀',
       title: 'Velocidad Ultra Rápida',
-      description: 'Conexiones de hasta 10Gbps con latencia mínima para operaciones críticas.',
+      description: 'Fibra Optica Sin Limites 100Mb, 1Gb o 10Gb tu eliges la velocidad que necesitas.',
     },
     {
       icon: '🔒',
@@ -52,14 +54,14 @@ export default function Welcome() {
     {
       icon: '💼',
       title: 'Soporte Profesional',
-      description: 'Equipo técnico especializado disponible 24/7/365.',
+      description: 'Equipo técnico especializado disponible a la solicitud.',
     },
     {
       icon: '💰',
       title: 'Precios Competitivos',
       description: 'Soluciones de telecomunicaciones con la mejor relación calidad-precio.',
     },
-  ];
+  ], []);
 
   return (
     <main className="text-white overflow-hidden">
@@ -76,14 +78,14 @@ export default function Welcome() {
         {/* Contenido */}
         <div className="max-w-6xl mx-auto px-8 lg:px-12 w-full relative z-10">
           <AnimatedTitle className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            Conectamos empresas al futuro
-            <span className="block text-cyan-400">con fibra óptica de alto rendimiento</span>
+            Conectando Empresas al Futuro
+            <span className="block text-cyan-400">Con Fibra Óptica de Alto Rendimiento</span>
           </AnimatedTitle>
           
           <AnimatedCard delay={0.2}>
             <p className="text-xl text-slate-300 max-w-2xl mb-10">
               Soluciones de telecomunicaciones integrales diseñadas para empresas que requieren conectividad 
-              confiable, rápida y segura. 15+ años transformando la industria en Bolivia.
+              confiable, rápida y segura. Mas de 20 años transformando la industria en Bolivia.
             </p>
           </AnimatedCard>
 
@@ -94,13 +96,13 @@ export default function Welcome() {
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <Link href="/servicios">
-              <AnimatedButton className="bg-cyan-500 hover:bg-cyan-400 text-slate-900 px-8 py-4 rounded-xl font-semibold transition text-lg">
+              <AnimatedButton className="border border-cyan-400 text-cyan-400 px-8 py-4 rounded-xl hover:bg-cyan-400 hover:text-slate-900 transition text-lg">
                 Explorar Servicios
               </AnimatedButton>
             </Link>
             <Link href="/contacto">
               <AnimatedButton className="border border-cyan-400 text-cyan-400 px-8 py-4 rounded-xl hover:bg-cyan-400 hover:text-slate-900 transition text-lg">
-                Solicitar Demo Gratis
+                ¿Quienes Somos?
               </AnimatedButton>
             </Link>
           </motion.div>
@@ -117,11 +119,11 @@ export default function Welcome() {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-2xl">✓</span>
-              <span>SLA 99.9%</span>
+              <span>SLA 99%</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-2xl">✓</span>
-              <span>Soporte 24/7/365</span>
+              <span>Soporte Diario</span>
             </div>
           </motion.div>
         </div>
@@ -187,8 +189,8 @@ export default function Welcome() {
               },
               {
                 paso: '03',
-                titulo: 'Soporte Continuo',
-                descripcion: 'Monitoreo 24/7 y asistencia técnica permanente.',
+                titulo: 'Soporte Tecnico',
+                descripcion: 'Monitoreo y Asistencia Técnica Inmediata.',
               },
             ].map((paso, index) => (
               <motion.div
@@ -271,10 +273,10 @@ export default function Welcome() {
             viewport={{ once: true }}
           >
             {[
-              { nombre: 'Transmisión de Datos', velocidad: 'Punto a Punto/Multipunto' },
-              { nombre: 'Internet Empresarial', velocidad: 'Hasta 10Gbps' },
+              { nombre: 'Transmisión de Datos', velocidad: 'PP/PM' },
+              { nombre: 'Servicio de Internet', velocidad: 'Planes Flexibles' },
               { nombre: 'Consultoría IT', velocidad: 'Diseño Personalizado' },
-              { nombre: 'Soporte 24/7', velocidad: 'Respuesta Inmediata' },
+              { nombre: 'Soporte Especializado', velocidad: 'Soluciones Precisas' },
             ].map((solucion, index) => (
               <motion.div
                 key={index}
